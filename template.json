@@ -1,0 +1,107 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "virtualMachines_JNR_VM_name": {
+            "defaultValue": "JNR-VM",
+            "type": "String"
+        },
+        "disks_JNR_VM_OsDisk_1_5a41e6972f024e909d74f0b92babe718_externalid": {
+            "defaultValue": "/subscriptions/4258010d-987c-46a5-a47e-a690e21aed23/resourceGroups/JNR/providers/Microsoft.Compute/disks/JNR-VM_OsDisk_1_5a41e6972f024e909d74f0b92babe718",
+            "type": "String"
+        },
+        "disks_JNR_VM_disk2_7212eb6522d246ed8ce64057f78dbc62_externalid": {
+            "defaultValue": "/subscriptions/4258010d-987c-46a5-a47e-a690e21aed23/resourceGroups/JNR/providers/Microsoft.Compute/disks/JNR-VM_disk2_7212eb6522d246ed8ce64057f78dbc62",
+            "type": "String"
+        },
+        "networkInterfaces_myVMNic_externalid": {
+            "defaultValue": "/subscriptions/4258010d-987c-46a5-a47e-a690e21aed23/resourceGroups/JNR/providers/Microsoft.Network/networkInterfaces/myVMNic",
+            "type": "String"
+        }
+    },
+    "variables": {},
+    "resources": [
+        {
+            "type": "Microsoft.Compute/virtualMachines",
+            "apiVersion": "2025-11-01",
+            "name": "[parameters('virtualMachines_JNR_VM_name')]",
+            "location": "southafricanorth",
+            "properties": {
+                "hardwareProfile": {
+                    "vmSize": "Standard_D2s_v5"
+                },
+                "storageProfile": {
+                    "imageReference": {
+                        "publisher": "MicrosoftWindowsServer",
+                        "offer": "WindowsServer",
+                        "sku": "2022-datacenter-azure-edition",
+                        "version": "latest"
+                    },
+                    "osDisk": {
+                        "osType": "Windows",
+                        "name": "[concat(parameters('virtualMachines_JNR_VM_name'), '_OsDisk_1_5a41e6972f024e909d74f0b92babe718')]",
+                        "createOption": "FromImage",
+                        "caching": "ReadWrite",
+                        "managedDisk": {
+                            "storageAccountType": "StandardSSD_LRS",
+                            "id": "[parameters('disks_JNR_VM_OsDisk_1_5a41e6972f024e909d74f0b92babe718_externalid')]"
+                        },
+                        "deleteOption": "Detach",
+                        "diskSizeGB": 127
+                    },
+                    "dataDisks": [
+                        {
+                            "lun": 0,
+                            "name": "[concat(parameters('virtualMachines_JNR_VM_name'), '_disk2_7212eb6522d246ed8ce64057f78dbc62')]",
+                            "createOption": "Empty",
+                            "caching": "None",
+                            "managedDisk": {
+                                "storageAccountType": "Premium_LRS",
+                                "id": "[parameters('disks_JNR_VM_disk2_7212eb6522d246ed8ce64057f78dbc62_externalid')]"
+                            },
+                            "deleteOption": "Detach",
+                            "diskSizeGB": 1023,
+                            "toBeDetached": false
+                        }
+                    ],
+                    "diskControllerType": "SCSI"
+                },
+                "osProfile": {
+                    "computerName": "[parameters('virtualMachines_JNR_VM_name')]",
+                    "windowsConfiguration": {
+                        "provisionVMAgent": true,
+                        "enableAutomaticUpdates": true,
+                        "patchSettings": {
+                            "patchMode": "AutomaticByOS",
+                            "assessmentMode": "ImageDefault"
+                        }
+                    },
+                    "secrets": [],
+                    "allowExtensionOperations": true,
+                    "requireGuestProvisionSignal": true,
+                    "adminUsername": "Jnr4all"
+                },
+                "securityProfile": {
+                    "uefiSettings": {
+                        "secureBootEnabled": true,
+                        "vTpmEnabled": true
+                    },
+                    "securityType": "TrustedLaunch"
+                },
+                "networkProfile": {
+                    "networkInterfaces": [
+                        {
+                            "id": "[parameters('networkInterfaces_myVMNic_externalid')]"
+                        }
+                    ]
+                },
+                "diagnosticsProfile": {
+                    "bootDiagnostics": {
+                        "enabled": true,
+                        "storageUri": "https://bootdiagscyrxpxekoilfe.blob.core.windows.net/"
+                    }
+                }
+            }
+        }
+    ]
+}

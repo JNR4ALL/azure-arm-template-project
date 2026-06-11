@@ -1,0 +1,18 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "virtualMachines_JNR_VM_name": {
+            "value": null
+        },
+        "disks_JNR_VM_OsDisk_1_5a41e6972f024e909d74f0b92babe718_externalid": {
+            "value": null
+        },
+        "disks_JNR_VM_disk2_7212eb6522d246ed8ce64057f78dbc62_externalid": {
+            "value": null
+        },
+        "networkInterfaces_myVMNic_externalid": {
+            "value": null
+        }
+    }
+}
